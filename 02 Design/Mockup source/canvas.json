@@ -1,0 +1,21 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-01T10:00:00Z"},
+  "title": "Daylock",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Setup.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "1. First-run setup"},
+    "Main.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "2. Today"},
+    "Apps.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "3. Watched apps"},
+    "Limit.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 844, "title": "4. Daily allowance"},
+    "Locked.dc.html": {"x": 0, "y": 1244, "w": 390, "h": 844, "title": "5. Lock screen"},
+    "Unlock.dc.html": {"x": 470, "y": 1244, "w": 390, "h": 844, "title": "6. Emergency unlock"}
+  },
+  "order": ["Main.dc.html", "Setup.dc.html", "Apps.dc.html", "Limit.dc.html", "Locked.dc.html", "Unlock.dc.html"],
+  "notes": {
+    "row1": {"x": 0, "y": -300, "text": "Setup and daily use", "kind": "title1", "maxW": 1800},
+    "row2": {"x": 0, "y": 944, "text": "When the time runs out", "kind": "title1", "maxW": 860}
+  },
+  "designSystems": []
+}

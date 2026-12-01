@@ -1,0 +1,90 @@
+# Daylock brief
+
+Started: 1 December 2026
+Status: design done, build not started
+Platform: Android only (first target: Honor 200 Lite, MagicOS)
+
+## What Daylock does
+
+You pick the apps that waste your time, such as Instagram, TikTok, X and YouTube. You set one daily allowance, for example 60 minutes. Daylock adds up the time across all the watched apps. When the total reaches the allowance, every watched app locks until midnight.
+
+It is a personal tool for one person on one phone. There are no accounts and no subscriptions.
+
+## Rules
+
+1. One shared budget for all watched apps, not a limit per app.
+2. The budget resets at midnight, 00:00, on the phone's clock.
+3. Warnings appear at 10 minutes and 2 minutes left.
+4. When the budget runs out, opening a watched app shows the Daylock lock screen instead.
+5. Emergency unlock: one per day. You wait 10 minutes on the unlock screen (leaving it restarts the wait), then type a fixed sentence exactly. That adds 5 minutes for all watched apps.
+6. Lowering the daily limit applies straight away. Raising it applies from tomorrow.
+7. Adding a watched app applies straight away. Removing one applies from tomorrow.
+
+Rules 6 and 7 stop you from editing your way out of a lock on a bad day.
+
+## Works fully offline
+
+Daylock never needs the internet. This is a hard requirement, not a setting.
+
+1. The app does not request the INTERNET permission. Android will not let it open a network connection at all.
+2. Usage time comes from Android's own UsageStatsManager on the phone.
+3. Settings, the watched list and daily totals are stored on the phone only (Room database and DataStore).
+4. Fonts (IBM Plex Sans and Roboto) and icons are bundled inside the app. Nothing is downloaded at run time.
+5. No sign-in, no analytics, no ads, no crash reporting to a server.
+6. The app is installed from an APK file (sideloading). It does not need the Play Store, and updates are a new APK.
+
+### The clock problem
+
+Without the internet, Daylock cannot check the real time. Changing the phone's clock forward could fake a midnight reset. To block that:
+
+1. Daylock listens for clock and time zone changes.
+2. It also tracks time with the phone's uptime clock, which the user cannot change.
+3. If the clock jumps forward, the lock stays on until the uptime clock says midnight has really passed.
+4. A restart is handled by saving the last known times and checking them again at boot.
+
+## Screens
+
+1. Setup. Four steps: usage access, display over other apps, accessibility service, and keeping Daylock running on Honor phones.
+2. Today. Minutes used against the allowance, as a ring, with time per app.
+3. Watched apps. Search installed apps and tick the ones to watch.
+4. Daily allowance. Minutes per day, quick picks (30, 45, 60, 90), reset time, warnings and the unlock rule.
+5. Lock screen. Shown over a watched app once the budget is gone, with a countdown to midnight.
+6. Emergency unlock. The 10-minute wait, then the sentence to type.
+
+## Android permissions
+
+1. Usage access (PACKAGE_USAGE_STATS), to count minutes per app.
+2. Display over other apps (SYSTEM_ALERT_WINDOW), to show the lock screen.
+3. Accessibility service, to notice the moment a watched app comes to the front.
+4. Notifications, for the 10 and 2 minute warnings.
+5. Run at startup (RECEIVE_BOOT_COMPLETED), so the lock survives a restart.
+6. No INTERNET permission.
+
+## Honor 200 Lite notes
+
+MagicOS closes background apps to save battery, which can stop Daylock without warning. Setup sends the user to Settings, Battery, App launch, Daylock, Manage manually, and asks them to turn on auto-launch, secondary launch and run in background.
+
+## Look
+
+Dark grey and minimal. Visual direction taken from the EasyPay E-Wallet Digital Payment App community file on Figma, by Nickelfox. No artwork from that file is used.
+
+1. Fonts: IBM Plex Sans for headings and numbers, Roboto for body text.
+2. Background #1E1F22, cards #2A2B2F, raised controls #34353A, lines #2E2F34.
+3. Text #F8F8F8, secondary text #A3A6B4.
+4. Accent: cream #F9EFE5, used for main buttons, the progress ring and ticks. Text on cream is #000000.
+5. Lock and unlock screens use a darker ground, #121315, so a lock is clear at a glance.
+6. Bottom bar: a floating pill with a round Today button in the middle, Apps on the left and Limit on the right.
+
+## Proposed build
+
+1. Kotlin with Jetpack Compose.
+2. A foreground service keeps the count running. The accessibility service reports which app is in front.
+3. The lock screen is a full-screen activity launched over the watched app.
+4. AlarmManager schedules the midnight reset, with the uptime check described above.
+5. Built and installed from Android Studio or as a signed APK.
+
+## Open items
+
+1. Figma file in the Neunorth team (see 02 Design, Figma_Design_Steps.md).
+2. Test that the lock holds on the Honor 200 Lite after a restart and after a clock change.
+3. Decide on the app icon.

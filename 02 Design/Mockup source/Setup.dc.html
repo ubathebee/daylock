@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daylock setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F9EFE5}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1E1F22; color: #F8F8F8; font-family: Roboto, system-ui, sans-serif; padding: 40px 20px 28px; display: flex; flex-direction: column; gap: 28px;">
+  <header style="display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: flex; gap: 6px;" role="img" aria-label="Step 3 of 4">
+      <span style="height: 4px; flex-grow: 1; border-radius: 2px; background: #F9EFE5;"></span>
+      <span style="height: 4px; flex-grow: 1; border-radius: 2px; background: #F9EFE5;"></span>
+      <span style="height: 4px; flex-grow: 1; border-radius: 2px; background: #5E616B;"></span>
+      <span style="height: 4px; flex-grow: 1; border-radius: 2px; background: #3A3B40;"></span>
+    </div>
+    <h1 style="margin: 8px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2;">Give Daylock what it needs to lock your apps</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A3A6B4;">Android asks you to switch these on by hand. Daylock only reads how long apps are open, never what is inside them.</p>
+  </header>
+
+  <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+    <li style="background: #2A2B2F; border-radius: 18px; padding: 16px; display: flex; gap: 14px; align-items: center;">
+      <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 16px; background: #F9EFE5; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12l5 5 9-10"></path></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 16px; font-weight: 500;">Usage access</span>
+        <span style="font-size: 14px; color: #A3A6B4;">Counts minutes in each watched app.</span>
+      </div>
+    </li>
+    <li style="background: #2A2B2F; border-radius: 18px; padding: 16px; display: flex; gap: 14px; align-items: center;">
+      <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 16px; background: #F9EFE5; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12l5 5 9-10"></path></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 16px; font-weight: 500;">Display over other apps</span>
+        <span style="font-size: 14px; color: #A3A6B4;">Shows the lock screen on top of a locked app.</span>
+      </div>
+    </li>
+    <li style="background: #2A2B2F; border-radius: 18px; padding: 16px; display: flex; gap: 14px; align-items: flex-start; border: 1px solid #5E616B;">
+      <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 16px; border: 1.5px solid #F8F8F8; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500;">3</span>
+      <div style="display: flex; flex-direction: column; gap: 12px; flex-grow: 1;">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; font-weight: 500;">Accessibility service</span>
+          <span style="font-size: 14px; line-height: 1.45; color: #A3A6B4;">Notices the moment a locked app opens, so it can't slip through.</span>
+        </div>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border: none; border-radius: 12px; background: #F9EFE5; color: #000000; font: 500 15px Roboto, sans-serif; cursor: pointer;">Open settings</button>
+      </div>
+    </li>
+    <li style="background: #2A2B2F; border-radius: 18px; padding: 16px; display: flex; gap: 14px; align-items: flex-start;">
+      <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 16px; border: 1.5px solid #5E616B; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #A3A6B4;">4</span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 16px; font-weight: 500;">Keep Daylock running (Honor)</span>
+        <span style="font-size: 14px; line-height: 1.45; color: #A3A6B4;">Battery &gt; App launch &gt; Daylock &gt; Manage manually. Turn on all three switches, or MagicOS may close Daylock in the background.</span>
+      </div>
+    </li>
+  </ol>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

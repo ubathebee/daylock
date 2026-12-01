@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily allowance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F9EFE5}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1E1F22; color: #F8F8F8; font-family: Roboto, system-ui, sans-serif; display: flex; flex-direction: column;">
+  <main style="flex-grow: 1; padding: 28px 20px 0; display: flex; flex-direction: column; gap: 20px;">
+    <header style="display: flex; flex-direction: column; gap: 6px;">
+      <h1 style="margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 26px;">Daily allowance</h1>
+      <p style="margin: 0; font-size: 15px; color: #A3A6B4;">One budget for all watched apps together.</p>
+    </header>
+
+    <section aria-label="Minutes per day" style="background: #2A2B2F; border-radius: 24px; padding: 28px 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+      <div style="display: flex; align-items: center; gap: 28px;">
+        <button type="button" aria-label="15 minutes less" style="width: 52px; height: 52px; border-radius: 26px; border: 1px solid #45464C; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8F8F8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <span style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums;">60</span>
+          <span style="font-size: 14px; color: #A3A6B4;">minutes a day</span>
+        </div>
+        <button type="button" aria-label="15 minutes more" style="width: 52px; height: 52px; border-radius: 26px; border: 1px solid #45464C; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8F8F8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
+      </div>
+      <div role="group" aria-label="Quick picks" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%;">
+        <button type="button" style="min-height: 44px; border-radius: 12px; border: none; background: #34353A; font: 500 15px Roboto, sans-serif; color: #F8F8F8; cursor: pointer;">30</button>
+        <button type="button" style="min-height: 44px; border-radius: 12px; border: none; background: #34353A; font: 500 15px Roboto, sans-serif; color: #F8F8F8; cursor: pointer;">45</button>
+        <button type="button" aria-pressed="true" style="min-height: 44px; border-radius: 12px; border: none; background: #F9EFE5; font: 500 15px Roboto, sans-serif; color: #000000; cursor: pointer;">60</button>
+        <button type="button" style="min-height: 44px; border-radius: 12px; border: none; background: #34353A; font: 500 15px Roboto, sans-serif; color: #F8F8F8; cursor: pointer;">90</button>
+      </div>
+    </section>
+
+    <section aria-label="Rules" style="display: flex; flex-direction: column;">
+      <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #2E2F34;">
+        <span style="font-size: 15px; color: #A3A6B4;">Resets at</span>
+        <span style="font-size: 15px; font-weight: 500;">Midnight, 00:00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #2E2F34;">
+        <span style="font-size: 15px; color: #A3A6B4;">Warn me at</span>
+        <span style="font-size: 15px; font-weight: 500;">10 and 2 min left</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px;">
+        <span style="font-size: 15px; color: #A3A6B4;">Emergency unlocks</span>
+        <span style="font-size: 15px; font-weight: 500;">1 a day, +5 min</span>
+      </div>
+    </section>
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; border: 1px solid #3A3B40; border-radius: 14px; padding: 14px 16px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F9EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #C9CBD3;">Lowering the limit works straight away. Raising it only starts tomorrow, so a bad moment today can't buy you more time.</p>
+    </div>
+
+    <button type="button" style="min-height: 52px; border: none; border-radius: 14px; background: #F9EFE5; color: #000000; font: 500 16px Roboto, sans-serif; cursor: pointer;">Save</button>
+  </main>
+
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; background: #2A2B2F; border-radius: 32px; margin: 12px 16px 20px; padding: 8px;">
+    <a href="Apps.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 44px; justify-content: center; text-decoration: none; color: #A3A6B4; font-size: 12px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"></rect><rect x="14" y="4" width="6" height="6" rx="1.5"></rect><rect x="4" y="14" width="6" height="6" rx="1.5"></rect><rect x="14" y="14" width="6" height="6" rx="1.5"></rect></svg>Apps</a>
+    <a href="Main.dc.html" aria-label="Today" style="justify-self: center; width: 56px; height: 56px; border-radius: 28px; background: #F9EFE5; display: flex; align-items: center; justify-content: center;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></a>
+    <a href="Limit.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 44px; justify-content: center; text-decoration: none; color: #F8F8F8; font-size: 12px; font-weight: 500;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 4h10M7 20h10M8 4c0 5 8 5 8 8s-8 3-8 8M16 4c0 5-8 5-8 8s8 3 8 8"></path></svg>Limit</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
