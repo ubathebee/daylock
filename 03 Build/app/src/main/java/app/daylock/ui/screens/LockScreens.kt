@@ -129,7 +129,7 @@ private fun LockedScreen(
                 lineHeight = 34.sp, color = DL.Text, textAlign = TextAlign.Center,
             )
             Text(
-                "You've used all ${status.budgetMinutes} minutes across your watched apps.",
+                "You've used all ${status.budgetMinutes} ${if (status.budgetMinutes == 1) "minute" else "minutes"} across your watched apps.",
                 fontSize = 15.sp, color = DL.Muted, textAlign = TextAlign.Center,
             )
         }

@@ -67,6 +67,10 @@ On Android 13 and later, an app installed from an APK may have its accessibility
 
 MagicOS closes background apps to save battery, which can stop Daylock without warning. Setup sends the user to Settings, Battery, App launch, Daylock, Manage manually, and asks them to turn on auto-launch, secondary launch and run in background.
 
+## Logo
+
+Crossed swords on a black rounded square (02 Design/Logo/Daylock_Logo.webp). It is the launcher icon, shrunk into the adaptive icon's safe zone on a black background so round and squircle launchers do not clip it, and it appears in the Today screen header.
+
 ## Look
 
 Dark grey and minimal. Visual direction taken from the EasyPay E-Wallet Digital Payment App community file on Figma, by Nickelfox. No artwork from that file is used.
@@ -87,6 +91,15 @@ Dark grey and minimal. Visual direction taken from the EasyPay E-Wallet Digital 
 5. The midnight reset happens the first time Daylock looks after midnight, so no alarm is needed. The uptime clock check in DayClock blocks a forward clock change. The highest minutes counted today are kept, so winding the clock back does not reset the count.
 6. GitHub Actions builds a debug APK on every push to main. Download it from the Actions tab and install it on the phone.
 7. Fonts: the phone's own font for now. IBM Plex Sans and Roboto get bundled in res/font later.
+8. Local builds on Windows write to %LOCALAPPDATA%\DaylockTools\build, not into this Drive folder, so Drive does not sync or lock build files.
+
+## Emulator test, 1 December 2026 (Android 14, Pixel 6 emulator)
+
+Passed: setup screen ticks each permission and opens Today; Apps list and ticking; raising the limit waits until tomorrow; usage counting across an app's screens (after the fix below); lock screen appears over a watched app once time is used; new launcher icon.
+
+Fixed: usage stopped counting when an app moved between its own screens (Chrome does this at launch), so the lock never fired.
+
+Not yet tested: emergency unlock (10-minute wait and sentence), the 10 and 2 minute warnings, anything on the real Honor 200 Lite.
 
 ## Open items
 
