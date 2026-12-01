@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Daylock</string>
+    <string name="accessibility_description">Daylock checks which app is on screen so it can lock your watched apps once your daily time runs out. It does not read what is inside any app, and nothing leaves your phone.</string>
+</resources>

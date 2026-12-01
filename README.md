@@ -2,13 +2,20 @@
 
 An Android app that locks your social media apps once you have used up one shared daily time allowance. It works fully offline: no internet permission, no account, and all data stays on the phone.
 
-Status: design done, build not started.
+Status: first build (0.1.0), not yet tested on a phone.
+
+## Getting the app
+
+1. Open the Actions tab of this repository and pick the latest "Build APK" run.
+2. Download the daylock-debug-apk artifact and unzip it.
+3. Copy app-debug.apk to the phone and open it. Allow installing from that source when asked.
+4. Open Daylock and follow the four setup steps.
 
 ## What is here
 
 1. 01 Brief: what Daylock does, its rules, the offline requirement, permissions and the proposed build.
 2. 02 Design: the six screen mockups (Mockup source) and the steps to rebuild them in Figma.
-3. 03 Build: the Android app code, once the build starts.
+3. 03 Build: the Android app (Kotlin, Jetpack Compose).
 
 ## How it works
 

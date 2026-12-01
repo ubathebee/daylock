@@ -56,9 +56,12 @@ Without the internet, Daylock cannot check the real time. Changing the phone's c
 1. Usage access (PACKAGE_USAGE_STATS), to count minutes per app.
 2. Display over other apps (SYSTEM_ALERT_WINDOW), to show the lock screen.
 3. Accessibility service, to notice the moment a watched app comes to the front.
-4. Notifications, for the 10 and 2 minute warnings.
-5. Run at startup (RECEIVE_BOOT_COMPLETED), so the lock survives a restart.
-6. No INTERNET permission.
+4. Notifications, for the 10 and 2 minute warnings (optional).
+5. No INTERNET permission. The manifest actively strips it, even if a library asks for it.
+
+Android restarts an accessibility service by itself after a reboot, so no startup permission is needed.
+
+On Android 13 and later, an app installed from an APK may have its accessibility switch greyed out. The fix is App info, the menu in the top corner, Allow restricted settings. The setup screen explains this.
 
 ## Honor 200 Lite notes
 
@@ -75,13 +78,15 @@ Dark grey and minimal. Visual direction taken from the EasyPay E-Wallet Digital 
 5. Lock and unlock screens use a darker ground, #121315, so a lock is clear at a glance.
 6. Bottom bar: a floating pill with a round Today button in the middle, Apps on the left and Limit on the right.
 
-## Proposed build
+## Build (version 0.1.0, started 1 December 2026)
 
-1. Kotlin with Jetpack Compose.
-2. A foreground service keeps the count running. The accessibility service reports which app is in front.
-3. The lock screen is a full-screen activity launched over the watched app.
-4. AlarmManager schedules the midnight reset, with the uptime check described above.
-5. Built and installed from Android Studio or as a signed APK.
+1. Kotlin with Jetpack Compose, in 03 Build. Minimum Android 10, target Android 14.
+2. The accessibility service (LockService) sees which app is in front. While a watched app is open it rechecks every 15 seconds, or exactly when time runs out.
+3. Usage comes from UsageStatsManager events since the trusted midnight.
+4. The lock screen (LockActivity) is a full-screen activity launched over the watched app. Back goes to the home screen, not the app.
+5. The midnight reset happens the first time Daylock looks after midnight, so no alarm is needed. The uptime clock check in DayClock blocks a forward clock change. The highest minutes counted today are kept, so winding the clock back does not reset the count.
+6. GitHub Actions builds a debug APK on every push to main. Download it from the Actions tab and install it on the phone.
+7. Fonts: the phone's own font for now. IBM Plex Sans and Roboto get bundled in res/font later.
 
 ## Open items
 
