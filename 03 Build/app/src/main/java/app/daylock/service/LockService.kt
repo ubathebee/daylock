@@ -3,6 +3,7 @@ package app.daylock.service
 import android.accessibilityservice.AccessibilityService
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import app.daylock.data.Daylock
 import app.daylock.ui.LockActivity
@@ -35,6 +36,7 @@ class LockService : AccessibilityService() {
         if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
         if (isPassingWindow(pkg)) return
+        Log.d(TAG, "front app: $pkg")
         currentPkg = pkg
         checkNow()
     }
@@ -53,6 +55,7 @@ class LockService : AccessibilityService() {
 
         thread(name = "daylock-check") {
             val status = daylock.status()
+            Log.d(TAG, "check $pkg used=${status.usedMs / 1000}s budget=${status.budgetMinutes}min locked=${status.locked}")
             handler.post {
                 if (currentPkg != pkg) return@post
                 if (status.locked) {
@@ -78,6 +81,10 @@ class LockService : AccessibilityService() {
     }
 
     override fun onInterrupt() {}
+
+    private companion object {
+        const val TAG = "Daylock"
+    }
 
     override fun onDestroy() {
         handler.removeCallbacks(tick)
