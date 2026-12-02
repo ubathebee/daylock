@@ -112,7 +112,7 @@ fun TodayScreen(daylock: Daylock, tick: Int) {
             }
             val note = buildString {
                 append("All watched apps lock at ${s.budgetMinutes}. Resets at midnight.")
-                if (s.bonusMinutes > 0) append(" Includes ${s.bonusMinutes} emergency minutes.")
+                if (s.bonusMinutes > 0) append(" Emergency unlock used today.")
             }
             Text(note, fontSize = 13.sp, lineHeight = 19.sp, color = DL.Muted, textAlign = TextAlign.Center)
         }

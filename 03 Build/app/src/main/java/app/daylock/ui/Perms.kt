@@ -1,6 +1,7 @@
 package app.daylock.ui
 
 import android.Manifest
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.AppOpsManager
 import android.content.ComponentName
 import android.content.Context
@@ -10,6 +11,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Process
 import android.provider.Settings
+import android.view.accessibility.AccessibilityManager
 import androidx.core.content.ContextCompat
 import app.daylock.service.LockService
 
@@ -26,12 +28,19 @@ object Perms {
 
     fun overlay(context: Context): Boolean = Settings.canDrawOverlays(context)
 
+    /**
+     * Asks Android which accessibility services are actually running. The saved
+     * settings string can still list Daylock after Android has switched it off
+     * (this happened on the test emulator after an app update).
+     */
     fun accessibility(context: Context): Boolean {
-        val enabled = Settings.Secure.getString(
-            context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
-        ) ?: return false
+        val am = context.getSystemService(AccessibilityManager::class.java) ?: return false
         val me = ComponentName(context, LockService::class.java)
-        return enabled.split(':').any { ComponentName.unflattenFromString(it) == me }
+        return am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
+            .any { info ->
+                val si = info.resolveInfo?.serviceInfo ?: return@any false
+                ComponentName(si.packageName, si.name) == me
+            }
     }
 
     fun notifications(context: Context): Boolean =

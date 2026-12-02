@@ -53,7 +53,17 @@ class Daylock private constructor(context: Context) {
         )
     }
 
-    fun useUnlock(): Boolean = rules.useUnlock(today())
+    /**
+     * Gives five minutes from now, not five on top of the limit. If more than the
+     * budget is already used (the limit was lowered mid-day), the unlock still
+     * buys five real minutes instead of being wasted.
+     */
+    fun useUnlock(): Boolean {
+        val s = status()
+        val overMs = (s.usedMs - s.budgetMs).coerceAtLeast(0L)
+        val overMinutes = ((overMs + 59_999L) / 60_000L).toInt()
+        return rules.useUnlock(s.dayKey, overMinutes + Rules.UNLOCK_BONUS_MINUTES)
+    }
 
     companion object {
         @Volatile

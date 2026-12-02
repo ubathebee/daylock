@@ -90,11 +90,11 @@ class Rules(context: Context) {
     fun unlockAvailable(dayKey: String): Boolean = prefs.getString("unlockDay", null) != dayKey
 
     @Synchronized
-    fun useUnlock(dayKey: String): Boolean {
+    fun useUnlock(dayKey: String, addMinutes: Int): Boolean {
         if (!unlockAvailable(dayKey)) return false
         prefs.edit()
             .putString("unlockDay", dayKey)
-            .putInt("bonus", bonus + UNLOCK_BONUS_MINUTES)
+            .putInt("bonus", bonus + addMinutes)
             .commit()
         return true
     }

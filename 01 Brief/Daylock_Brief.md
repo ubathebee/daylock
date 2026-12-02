@@ -1,7 +1,7 @@
 # Daylock brief
 
 Started: 1 December 2026
-Status: design done, build not started
+Status: version 0.1.0 built and tested on the emulator, not yet on the phone
 Platform: Android only (first target: Honor 200 Lite, MagicOS)
 
 ## What Daylock does
@@ -16,7 +16,7 @@ It is a personal tool for one person on one phone. There are no accounts and no 
 2. The budget resets at midnight, 00:00, on the phone's clock.
 3. Warnings appear at 10 minutes and 2 minutes left.
 4. When the budget runs out, opening a watched app shows the Daylock lock screen instead.
-5. Emergency unlock: one per day. You wait 10 minutes on the unlock screen (leaving it restarts the wait), then type a fixed sentence exactly. That adds 5 minutes for all watched apps.
+5. Emergency unlock: one per day. You wait 10 minutes on the unlock screen (leaving it restarts the wait), then type a fixed sentence exactly. That gives 5 more minutes from that moment, shared across all watched apps.
 6. Lowering the daily limit applies straight away. Raising it applies from tomorrow.
 7. Adding a watched app applies straight away. Removing one applies from tomorrow.
 
@@ -28,7 +28,7 @@ Daylock never needs the internet. This is a hard requirement, not a setting.
 
 1. The app does not request the INTERNET permission. Android will not let it open a network connection at all.
 2. Usage time comes from Android's own UsageStatsManager on the phone.
-3. Settings, the watched list and daily totals are stored on the phone only (Room database and DataStore).
+3. Settings, the watched list and daily totals are stored on the phone only, in the app's private settings files.
 4. Fonts (IBM Plex Sans and Roboto) and icons are bundled inside the app. Nothing is downloaded at run time.
 5. No sign-in, no analytics, no ads, no crash reporting to a server.
 6. The app is installed from an APK file (sideloading). It does not need the Play Store, and updates are a new APK.
@@ -99,10 +99,24 @@ Passed: setup screen ticks each permission and opens Today; Apps list and tickin
 
 Fixed: usage stopped counting when an app moved between its own screens (Chrome does this at launch), so the lock never fired.
 
-Not yet tested: emergency unlock (10-minute wait and sentence), the 10 and 2 minute warnings, anything on the real Honor 200 Lite.
+## Emulator test, 2 December 2026
+
+Passed:
+1. The 10-minute and 2-minute warnings each arrive once, as notifications.
+2. The lock lands mid-session when time runs out, not only when an app is opened.
+3. Emergency unlock: the 10-minute wait restarts if you leave the screen, a wrong sentence does nothing, and the exact sentence unlocks. Chrome stayed open for about 6 minutes, then locked again with "Emergency unlock used today".
+
+Fixed:
+1. An app left open when the phone shut down kept counting until it was next used, because Android logs no pause at shutdown. Daylock now stops the count at the shutdown or restart.
+2. An app that crashed or was killed while open kept counting. Daylock now stops the count when any other app comes to the front.
+3. The emergency unlock added 5 minutes to the limit, so it was wasted if more than the limit was already used, for example after lowering the limit mid-day. It now always gives 5 minutes from the moment it is used, rounded up to the next whole minute.
+4. The setup screen read the saved accessibility setting, which can still say on after Android has switched the service off. It now asks Android whether the service is actually running, so setup reappears if Daylock stops watching.
+
+Emulator-only, not a phone bug: the emulator's uptime clock stops while the PC sleeps, so Daylock's clock guard fell 12 hours behind. A real phone's uptime clock keeps running in sleep.
+
+Not yet tested: anything on the real Honor 200 Lite.
 
 ## Open items
 
 1. Figma file in the Neunorth team (see 02 Design, Figma_Design_Steps.md).
 2. Test that the lock holds on the Honor 200 Lite after a restart and after a clock change.
-3. Decide on the app icon.
