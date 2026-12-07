@@ -1,3 +1,7 @@
 99 Archive/
 desktop.ini
 .tmp.driveupload/
+
+# Signing keys never go in this public repository.
+*.jks
+*.keystore

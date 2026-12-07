@@ -29,44 +29,77 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+
+      # Every push to main: a test build, kept as an Actions artifact.
       - name: Build debug APK
+        if: "!startsWith(github.ref, 'refs/tags/v')"
         run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
+        if: "!startsWith(github.ref, 'refs/tags/v')"
         with:
           name: daylock-debug-apk
           path: "03 Build/app/build/outputs/apk/debug/app-debug.apk"
 
-      # Name the file after the tag, because "app-debug.apk" in a downloads
-      # folder tells nobody which app or which version it is.
-      - name: Name the APK after the release
+      # A version tag: a release build signed with Daylock's permanent key.
+      # Android installs an update only if it is signed with the same key as
+      # the copy already on the phone, so releases must never use a throwaway
+      # debug key. The key lives in the repository secrets, not in the code.
+      - name: Load the signing key
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: .
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DAYLOCK_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.DAYLOCK_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::The signing key secrets are missing. No release is published without them."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/daylock-release.jks"
+          echo "DAYLOCK_KEYSTORE=$RUNNER_TEMP/daylock-release.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          DAYLOCK_KEYSTORE_PASSWORD: ${{ secrets.DAYLOCK_KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease -PdaylockVersion="${GITHUB_REF_NAME#v}" --no-daemon --stacktrace
+
+      # Stop if the APK is not signed with Daylock's key, for example because a
+      # secret was replaced by mistake. The fingerprint below is public; it
+      # identifies the key without giving it away.
+      - name: Check the APK carries Daylock's key
         if: startsWith(github.ref, 'refs/tags/v')
         working-directory: .
         run: |
+          APK="03 Build/app/build/outputs/apk/release/app-release.apk"
+          SIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$SIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/certs.txt"
+          grep -qi "SHA-256 digest: ad0141603ebe1edb04f0430b7857886d859d3f858d452ad4a6dc991ba491d190" "$RUNNER_TEMP/certs.txt" || {
+            echo "::error::The APK is not signed with Daylock's release key."
+            exit 1
+          }
           mkdir -p release
-          cp "03 Build/app/build/outputs/apk/debug/app-debug.apk" \
-             "release/daylock-${GITHUB_REF_NAME}.apk"
+          # Named after the tag, because "app-release.apk" in a downloads folder
+          # tells nobody which app or which version it is.
+          cp "$APK" "release/daylock-${GITHUB_REF_NAME}.apk"
 
       - name: Publish the release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: release/daylock-${{ github.ref_name }}.apk
-          # Debug-signed and, as the README says, not yet tested on a phone.
-          # Marking it pre-release says so where people will actually look.
+          # Not yet tested on a real phone, as the README says. Marking it
+          # pre-release says so where people will actually look.
           prerelease: true
           body: |
             An Android build of Daylock, ${{ github.ref_name }}.
 
-            **Installing.** Download the `.apk` below on your phone, open it,
-            and allow installing from that source when Android asks. There is
-            no Play Store listing, so the phone will warn you: that warning is
-            about where the file came from, not about the app.
+            **Installing.** Download the `.apk` below on your phone and open it. Allow installing from that source when Android asks.
 
-            **This is a debug build.** It is signed with a debug key, so
-            Android flags it as coming from an unidentified developer, and it
-            is larger than a release build would be. Treat it as something to
-            try, not something to rely on.
+            **If Play Protect blocks it.** Daylock uses an accessibility service to notice when a locked app opens, and Play Protect blocks apps from outside the Play Store that ask for one. To install, open the Play Store, tap your profile picture, then Play Protect, the settings cog, and turn off "Scan apps with Play Protect" while you install. Turn it back on afterwards.
 
-            Daylock needs no account and asks for no internet permission.
-            Everything it records stays on the phone, which also means moving
-            to a new handset starts you over.
+            **If the accessibility switch is greyed out.** Android 13 and later restrict this setting for apps installed from a file. Open Settings › Apps › Daylock, tap the menu in the top corner, choose "Allow restricted settings", then try again.
+
+            **Coming from v0.1.0?** That build was signed with a temporary key, so Android will not update it. Uninstall it first. This happens once: from this version on, every release uses the same key and installs as an update.
+
+            Daylock needs no account and asks for no internet permission. Everything it records stays on the phone, which also means moving to a new handset starts you over.

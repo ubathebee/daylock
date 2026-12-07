@@ -89,7 +89,7 @@ Dark grey and minimal. Visual direction taken from the EasyPay E-Wallet Digital 
 3. Usage comes from UsageStatsManager events since the trusted midnight.
 4. The lock screen (LockActivity) is a full-screen activity launched over the watched app. Back goes to the home screen, not the app.
 5. The midnight reset happens the first time Daylock looks after midnight, so no alarm is needed. The uptime clock check in DayClock blocks a forward clock change. The highest minutes counted today are kept, so winding the clock back does not reset the count.
-6. GitHub Actions builds a debug APK on every push to main. Download it from the Actions tab and install it on the phone.
+6. GitHub Actions builds a test APK on every push to main. Pushing a version tag (v0.1.1 and up) builds a release APK signed with Daylock's permanent key and publishes it on the Releases page. The key lives in the repository secrets and in %LOCALAPPDATA%\DaylockTools\signing on the build PC, never in the repository. Losing it means no later version can install as an update.
 7. Fonts: the phone's own font for now. IBM Plex Sans and Roboto get bundled in res/font later.
 8. Local builds on Windows write to %LOCALAPPDATA%\DaylockTools\build, not into this Drive folder, so Drive does not sync or lock build files.
 
