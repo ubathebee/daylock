@@ -3,7 +3,16 @@ name: Build APK
 on:
   push:
     branches: [main]
+    # A version tag builds and publishes a release as well, so there is a
+    # download link anyone can use from a phone. An Actions artifact is not
+    # one: it needs a GitHub sign-in and expires after 90 days.
+    tags: ["v*"]
   workflow_dispatch:
+
+# Needed by the release step below. Without it the job can read the
+# repository but not create a release in it.
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -26,3 +35,38 @@ jobs:
         with:
           name: daylock-debug-apk
           path: "03 Build/app/build/outputs/apk/debug/app-debug.apk"
+
+      # Name the file after the tag, because "app-debug.apk" in a downloads
+      # folder tells nobody which app or which version it is.
+      - name: Name the APK after the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: .
+        run: |
+          mkdir -p release
+          cp "03 Build/app/build/outputs/apk/debug/app-debug.apk" \
+             "release/daylock-${GITHUB_REF_NAME}.apk"
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/daylock-${{ github.ref_name }}.apk
+          # Debug-signed and, as the README says, not yet tested on a phone.
+          # Marking it pre-release says so where people will actually look.
+          prerelease: true
+          body: |
+            An Android build of Daylock, ${{ github.ref_name }}.
+
+            **Installing.** Download the `.apk` below on your phone, open it,
+            and allow installing from that source when Android asks. There is
+            no Play Store listing, so the phone will warn you: that warning is
+            about where the file came from, not about the app.
+
+            **This is a debug build.** It is signed with a debug key, so
+            Android flags it as coming from an unidentified developer, and it
+            is larger than a release build would be. Treat it as something to
+            try, not something to rely on.
+
+            Daylock needs no account and asks for no internet permission.
+            Everything it records stays on the phone, which also means moving
+            to a new handset starts you over.
