@@ -1,12 +1,12 @@
-# Daylock brief
+# Ebb brief
 
-Started: 1 December 2026
+Started: 1 December 2026 as Daylock, renamed Ebb on 8 December 2026. The internal app ID stays app.daylock so installed copies keep updating.
 Status: version 0.1.0 built and tested on the emulator, not yet on the phone
 Platform: Android only (first target: Honor 200 Lite, MagicOS)
 
-## What Daylock does
+## What Ebb does
 
-You pick the apps that waste your time, such as Instagram, TikTok, X and YouTube. You set one daily allowance, for example 60 minutes. Daylock adds up the time across all the watched apps. When the total reaches the allowance, every watched app locks until midnight.
+You pick the apps that waste your time, such as Instagram, TikTok, X and YouTube. You set one daily allowance, for example 60 minutes. Ebb adds up the time across all the watched apps. When the total reaches the allowance, every watched app locks until midnight.
 
 It is a personal tool for one person on one phone. There are no accounts and no subscriptions.
 
@@ -15,7 +15,7 @@ It is a personal tool for one person on one phone. There are no accounts and no 
 1. One shared budget for all watched apps, not a limit per app.
 2. The budget resets at midnight, 00:00, on the phone's clock.
 3. Warnings appear at 10 minutes and 2 minutes left.
-4. When the budget runs out, opening a watched app shows the Daylock lock screen instead.
+4. When the budget runs out, opening a watched app shows the Ebb lock screen instead.
 5. Emergency unlock: one per day. You wait 10 minutes on the unlock screen (leaving it restarts the wait), then type a fixed sentence exactly. That gives 5 more minutes from that moment, shared across all watched apps.
 6. Lowering the daily limit applies straight away. Raising it applies from tomorrow.
 7. Adding a watched app applies straight away. Removing one applies from tomorrow.
@@ -24,7 +24,7 @@ Rules 6 and 7 stop you from editing your way out of a lock on a bad day.
 
 ## Works fully offline
 
-Daylock never needs the internet. This is a hard requirement, not a setting.
+Ebb never needs the internet. This is a hard requirement, not a setting.
 
 1. The app does not request the INTERNET permission. Android will not let it open a network connection at all.
 2. Usage time comes from Android's own UsageStatsManager on the phone.
@@ -35,16 +35,16 @@ Daylock never needs the internet. This is a hard requirement, not a setting.
 
 ### The clock problem
 
-Without the internet, Daylock cannot check the real time. Changing the phone's clock forward could fake a midnight reset. To block that:
+Without the internet, Ebb cannot check the real time. Changing the phone's clock forward could fake a midnight reset. To block that:
 
-1. Daylock listens for clock and time zone changes.
+1. Ebb listens for clock and time zone changes.
 2. It also tracks time with the phone's uptime clock, which the user cannot change.
 3. If the clock jumps forward, the lock stays on until the uptime clock says midnight has really passed.
 4. A restart is handled by saving the last known times and checking them again at boot.
 
 ## Screens
 
-1. Setup. Four steps: usage access, display over other apps, accessibility service, and keeping Daylock running on Honor phones.
+1. Setup. Four steps: usage access, display over other apps, accessibility service, and keeping Ebb running on Honor phones.
 2. Today. Minutes used against the allowance, as a ring, with time per app.
 3. Watched apps. Search installed apps and tick the ones to watch.
 4. Daily allowance. Minutes per day, quick picks (30, 45, 60, 90), reset time, warnings and the unlock rule.
@@ -65,7 +65,7 @@ On Android 13 and later, an app installed from an APK may have its accessibility
 
 ## Honor 200 Lite notes
 
-MagicOS closes background apps to save battery, which can stop Daylock without warning. Setup sends the user to Settings, Battery, App launch, Daylock, Manage manually, and asks them to turn on auto-launch, secondary launch and run in background.
+MagicOS closes background apps to save battery, which can stop Ebb without warning. Setup sends the user to Settings, Battery, App launch, Ebb, Manage manually, and asks them to turn on auto-launch, secondary launch and run in background.
 
 ## Logo
 
@@ -88,8 +88,8 @@ Dark grey and minimal. Visual direction taken from the EasyPay E-Wallet Digital 
 2. The accessibility service (LockService) sees which app is in front. While a watched app is open it rechecks every 15 seconds, or exactly when time runs out.
 3. Usage comes from UsageStatsManager events since the trusted midnight.
 4. The lock screen (LockActivity) is a full-screen activity launched over the watched app. Back goes to the home screen, not the app.
-5. The midnight reset happens the first time Daylock looks after midnight, so no alarm is needed. The uptime clock check in DayClock blocks a forward clock change. The highest minutes counted today are kept, so winding the clock back does not reset the count.
-6. GitHub Actions builds a test APK on every push to main. Pushing a version tag (v0.1.1 and up) builds a release APK signed with Daylock's permanent key and publishes it on the Releases page. The key lives in the repository secrets and in %LOCALAPPDATA%\DaylockTools\signing on the build PC, never in the repository. Losing it means no later version can install as an update.
+5. The midnight reset happens the first time Ebb looks after midnight, so no alarm is needed. The uptime clock check in DayClock blocks a forward clock change. The highest minutes counted today are kept, so winding the clock back does not reset the count.
+6. GitHub Actions builds a test APK on every push to main. Pushing a version tag (v0.1.1 and up) builds a release APK signed with Ebb's permanent key and publishes it on the Releases page. The key lives in the repository secrets and in %LOCALAPPDATA%\DaylockTools\signing on the build PC, never in the repository. Losing it means no later version can install as an update.
 7. Fonts: the phone's own font for now. IBM Plex Sans and Roboto get bundled in res/font later.
 8. Local builds on Windows write to %LOCALAPPDATA%\DaylockTools\build, not into this Drive folder, so Drive does not sync or lock build files.
 
@@ -107,12 +107,12 @@ Passed:
 3. Emergency unlock: the 10-minute wait restarts if you leave the screen, a wrong sentence does nothing, and the exact sentence unlocks. Chrome stayed open for about 6 minutes, then locked again with "Emergency unlock used today".
 
 Fixed:
-1. An app left open when the phone shut down kept counting until it was next used, because Android logs no pause at shutdown. Daylock now stops the count at the shutdown or restart.
-2. An app that crashed or was killed while open kept counting. Daylock now stops the count when any other app comes to the front.
+1. An app left open when the phone shut down kept counting until it was next used, because Android logs no pause at shutdown. Ebb now stops the count at the shutdown or restart.
+2. An app that crashed or was killed while open kept counting. Ebb now stops the count when any other app comes to the front.
 3. The emergency unlock added 5 minutes to the limit, so it was wasted if more than the limit was already used, for example after lowering the limit mid-day. It now always gives 5 minutes from the moment it is used, rounded up to the next whole minute.
-4. The setup screen read the saved accessibility setting, which can still say on after Android has switched the service off. It now asks Android whether the service is actually running, so setup reappears if Daylock stops watching.
+4. The setup screen read the saved accessibility setting, which can still say on after Android has switched the service off. It now asks Android whether the service is actually running, so setup reappears if Ebb stops watching.
 
-Emulator-only, not a phone bug: the emulator's uptime clock stops while the PC sleeps, so Daylock's clock guard fell 12 hours behind. A real phone's uptime clock keeps running in sleep.
+Emulator-only, not a phone bug: the emulator's uptime clock stops while the PC sleeps, so Ebb's clock guard fell 12 hours behind. A real phone's uptime clock keeps running in sleep.
 
 Not yet tested: anything on the real Honor 200 Lite.
 

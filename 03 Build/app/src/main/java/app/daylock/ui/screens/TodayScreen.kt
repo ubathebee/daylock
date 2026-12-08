@@ -79,7 +79,7 @@ fun TodayScreen(daylock: Daylock, tick: Int) {
                 modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)),
             )
             Text(
-                "Daylock", fontFamily = HeadingFont, fontWeight = FontWeight.SemiBold, fontSize = 20.sp,
+                "Ebb", fontFamily = HeadingFont, fontWeight = FontWeight.SemiBold, fontSize = 20.sp,
                 color = DL.Text, modifier = Modifier.padding(start = 10.dp).weight(1f),
             )
             Text(LocalDate.now().format(DateTimeFormatter.ofPattern("EEE d MMM")), fontSize = 14.sp, color = DL.Muted)

@@ -75,12 +75,12 @@ fun SetupScreen(state: SetupState, onBatteryDone: () -> Unit, requestNotificatio
                 }
             }
             Text(
-                "Give Daylock what it needs to lock your apps",
+                "Give Ebb what it needs to lock your apps",
                 fontFamily = HeadingFont, fontWeight = FontWeight.SemiBold, fontSize = 28.sp, lineHeight = 34.sp,
                 color = DL.Text, modifier = Modifier.padding(top = 8.dp),
             )
             Text(
-                "Android asks you to switch these on by hand. Daylock only reads how long apps are open, never what is inside them, and it never goes online.",
+                "Android asks you to switch these on by hand. Ebb only reads how long apps are open, never what is inside them, and it never goes online.",
                 fontSize = 15.sp, lineHeight = 22.sp, color = DL.Muted,
             )
         }
@@ -94,7 +94,7 @@ fun SetupScreen(state: SetupState, onBatteryDone: () -> Unit, requestNotificatio
             }
             Step(
                 3, "Accessibility service",
-                "Notices the moment a locked app opens. Find Daylock under Installed apps or Downloaded apps and switch it on.",
+                "Notices the moment a locked app opens. Find Ebb under Installed apps or Downloaded apps and switch it on.",
                 state.accessibility,
             ) {
                 ActionButton("Open settings") { Perms.openAccessibility(context) }
@@ -105,8 +105,8 @@ fun SetupScreen(state: SetupState, onBatteryDone: () -> Unit, requestNotificatio
                 SecondaryButton("Open App info") { Perms.openAppInfo(context) }
             }
             Step(
-                4, "Keep Daylock running (Honor)",
-                "Battery > App launch > Daylock > Manage manually. Turn on all three switches, or MagicOS may close Daylock in the background.",
+                4, "Keep Ebb running (Honor)",
+                "Battery > App launch > Ebb > Manage manually. Turn on all three switches, or MagicOS may close Ebb in the background.",
                 state.battery,
             ) {
                 ActionButton("Open App launch") { Perms.openHonorAppLaunch(context) }

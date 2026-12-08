@@ -40,7 +40,7 @@ jobs:
           name: daylock-debug-apk
           path: "03 Build/app/build/outputs/apk/debug/app-debug.apk"
 
-      # A version tag: a release build signed with Daylock's permanent key.
+      # A version tag: a release build signed with Ebb's permanent key.
       # Android installs an update only if it is signed with the same key as
       # the copy already on the phone, so releases must never use a throwaway
       # debug key. The key lives in the repository secrets, not in the code.
@@ -64,10 +64,10 @@ jobs:
           DAYLOCK_KEYSTORE_PASSWORD: ${{ secrets.DAYLOCK_KEYSTORE_PASSWORD }}
         run: gradle assembleRelease -PdaylockVersion="${GITHUB_REF_NAME#v}" --no-daemon --stacktrace
 
-      # Stop if the APK is not signed with Daylock's key, for example because a
+      # Stop if the APK is not signed with Ebb's key, for example because a
       # secret was replaced by mistake. The fingerprint below is public; it
       # identifies the key without giving it away.
-      - name: Check the APK carries Daylock's key
+      - name: Check the APK carries Ebb's key
         if: startsWith(github.ref, 'refs/tags/v')
         working-directory: .
         run: |
@@ -75,31 +75,31 @@ jobs:
           SIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
           "$SIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/certs.txt"
           grep -qi "SHA-256 digest: ad0141603ebe1edb04f0430b7857886d859d3f858d452ad4a6dc991ba491d190" "$RUNNER_TEMP/certs.txt" || {
-            echo "::error::The APK is not signed with Daylock's release key."
+            echo "::error::The APK is not signed with Ebb's release key."
             exit 1
           }
           mkdir -p release
           # Named after the tag, because "app-release.apk" in a downloads folder
           # tells nobody which app or which version it is.
-          cp "$APK" "release/daylock-${GITHUB_REF_NAME}.apk"
+          cp "$APK" "release/ebb-${GITHUB_REF_NAME}.apk"
 
       - name: Publish the release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: release/daylock-${{ github.ref_name }}.apk
+          files: release/ebb-${{ github.ref_name }}.apk
           # Not yet tested on a real phone, as the README says. Marking it
           # pre-release says so where people will actually look.
           prerelease: true
           body: |
-            An Android build of Daylock, ${{ github.ref_name }}.
+            An Android build of Ebb, ${{ github.ref_name }}.
 
             **Installing.** Download the `.apk` below on your phone and open it. Allow installing from that source when Android asks.
 
-            **If Play Protect blocks it.** Daylock uses an accessibility service to notice when a locked app opens, and Play Protect blocks apps from outside the Play Store that ask for one. To install, open the Play Store, tap your profile picture, then Play Protect, the settings cog, and turn off "Scan apps with Play Protect" while you install. Turn it back on afterwards.
+            **If Play Protect blocks it.** Ebb uses an accessibility service to notice when a locked app opens, and Play Protect blocks apps from outside the Play Store that ask for one. To install, open the Play Store, tap your profile picture, then Play Protect, the settings cog, and turn off "Scan apps with Play Protect" while you install. Turn it back on afterwards.
 
-            **If the accessibility switch is greyed out.** Android 13 and later restrict this setting for apps installed from a file. Open Settings › Apps › Daylock, tap the menu in the top corner, choose "Allow restricted settings", then try again.
+            **If the accessibility switch is greyed out.** Android 13 and later restrict this setting for apps installed from a file. Open Settings › Apps › Ebb, tap the menu in the top corner, choose "Allow restricted settings", then try again.
 
-            **Coming from v0.1.0?** That build was signed with a temporary key, so Android will not update it. Uninstall it first. This happens once: from this version on, every release uses the same key and installs as an update.
+            **Coming from v0.1.0?** That build, then called Daylock, was signed with a temporary key, so Android will not update it. Uninstall it first. This happens once: from this version on, every release uses the same key and installs as an update.
 
-            Daylock needs no account and asks for no internet permission. Everything it records stays on the phone, which also means moving to a new handset starts you over.
+            Ebb needs no account and asks for no internet permission. Everything it records stays on the phone, which also means moving to a new handset starts you over.

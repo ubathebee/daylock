@@ -1,6 +1,6 @@
-# Daylock in Figma: steps
+# Ebb in Figma: steps
 
-Goal: one Figma file called "Daylock" in the Neunorth team, holding the six screens, the colour and text styles, the shared components and a clickable prototype.
+Goal: one Figma file called "Ebb" in the Neunorth team, holding the six screens, the colour and text styles, the shared components and a clickable prototype.
 
 The design source to copy from is in this folder, under "Mockup source". The full rules are in 01 Brief, Daylock_Brief.md.
 
@@ -8,13 +8,13 @@ The design source to copy from is in this folder, under "Mockup source". The ful
 
 1. In Claude Code, type /mcp, find plugin:marketing:figma and sign in with the Figma account that belongs to the Neunorth team. Press Reconnect if it shows.
 2. If the tools still do not appear, start a new Claude Code session.
-3. Ask Claude: "Build the Daylock Figma file in the Neunorth team from 02 Design."
+3. Ask Claude: "Build the Ebb Figma file in the Neunorth team from 02 Design."
 4. Claude creates the file and does steps 3 to 10 of Route B.
 5. Check the file, then save its link in this folder as Figma_Link.md.
 
 ## Route B: build it by hand
 
-1. In Figma, open the Neunorth team. Create a project called "Personal Projects", then a new design file inside it called "Daylock".
+1. In Figma, open the Neunorth team. Create a project called "Personal Projects", then a new design file inside it called "Ebb".
 2. Add four pages: Cover, Foundations, Components, Screens.
 3. Fonts: make sure IBM Plex Sans and Roboto are available (both are Google Fonts, built into Figma).
 4. Colour styles, on the Foundations page:
