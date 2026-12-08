@@ -74,9 +74,9 @@ fun TodayScreen(daylock: Daylock, tick: Int) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
-                painterResource(R.drawable.daylock_logo),
+                painterResource(R.drawable.ebb_mark),
                 contentDescription = null,
-                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)),
+                modifier = Modifier.size(30.dp),
             )
             Text(
                 "Ebb", fontFamily = HeadingFont, fontWeight = FontWeight.SemiBold, fontSize = 20.sp,

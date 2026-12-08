@@ -69,7 +69,7 @@ MagicOS closes background apps to save battery, which can stop Ebb without warni
 
 ## Logo
 
-Crossed swords on a black rounded square (02 Design/Logo/Daylock_Logo.webp). It is the launcher icon, shrunk into the adaptive icon's safe zone on a black background so round and squircle launchers do not clip it, and it appears in the Today screen header.
+A ring that has partly drained, in cream on the app's dark grey, with a small wave inside (02 Design/Logo/Ebb_Logo.svg). It echoes the progress ring on the Today screen. It is drawn as vector artwork, so it stays sharp at any size, and it has a single-colour version for Android's themed icons. It is the launcher icon, the launch screen and the Today header. The earlier crossed swords logo, chosen for the name Daylock, is in 99 Archive.
 
 ## Look
 

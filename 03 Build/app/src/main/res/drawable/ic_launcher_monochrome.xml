@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ebb logo for themed icons: Android tints it. A ring that has partly drained, with a small wave inside.
+     Drawn on a 108dp canvas; everything stays inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Track: the full day's allowance. -->
+    <path
+        android:pathData="M54,32 A22,22 0 1,1 54,76 A22,22 0 1,1 54,32"
+        android:strokeColor="#55FFFFFF"
+        android:strokeWidth="5" />
+    <!-- What is left: about 70% of the ring, starting at the top. -->
+    <path
+        android:pathData="M54,32 A22,22 0 1,1 54,76 A22,22 0 1,1 54,32"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:trimPathEnd="0.7" />
+    <!-- The wave. -->
+    <path
+        android:pathData="M43.7,58 C47.1,54.6 50.6,54.6 54,58 S60.9,61.4 64.3,58"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+</vector>

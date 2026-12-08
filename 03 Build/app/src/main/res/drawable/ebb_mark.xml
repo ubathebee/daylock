@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Ebb logo without a background, for the Today screen header. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M24,5 A19,19 0 1,1 24,43 A19,19 0 1,1 24,5"
+        android:strokeColor="#FF34353A"
+        android:strokeWidth="4.5" />
+    <path
+        android:pathData="M24,5 A19,19 0 1,1 24,43 A19,19 0 1,1 24,5"
+        android:strokeColor="#FFF9EFE5"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:trimPathEnd="0.7" />
+    <path
+        android:pathData="M15,27.5 C18,24.5 21,24.5 24,27.5 S30,30.5 33,27.5"
+        android:strokeColor="#FFF9EFE5"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+</vector>
