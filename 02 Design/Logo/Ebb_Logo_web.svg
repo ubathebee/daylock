@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <!-- Ebb logo for light web pages such as neuApps: no background square, and
+       the cream turned to Ebb's dark grey so it reads on white. Same geometry
+       as Ebb_Logo.svg. The Android icon keeps the dark square, because a
+       launcher always puts an icon on a background shape. -->
+  <circle cx="54" cy="54" r="22" fill="none" stroke="#DCDCDF" stroke-width="5"/>
+  <circle cx="54" cy="54" r="22" fill="none" stroke="#1E1F22" stroke-width="5" stroke-linecap="round"
+          pathLength="100" stroke-dasharray="70 100" transform="rotate(-90 54 54)"/>
+  <path d="M43.7 58 C47.1 54.6 50.6 54.6 54 58 S60.9 61.4 64.3 58" fill="none" stroke="#1E1F22" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
