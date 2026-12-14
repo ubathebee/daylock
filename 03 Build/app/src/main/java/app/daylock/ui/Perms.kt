@@ -29,6 +29,18 @@ object Perms {
     fun overlay(context: Context): Boolean = Settings.canDrawOverlays(context)
 
     /**
+     * True on Honor and Huawei phones, whose battery manager closes apps in the
+     * background unless the user changes App launch by hand. Other phones skip
+     * that setup step. Brand as well as manufacturer, because some Honor
+     * models report one and not the other.
+     */
+    fun needsAppLaunchStep(): Boolean =
+        isHonorOrHuawei(Build.MANUFACTURER) || isHonorOrHuawei(Build.BRAND)
+
+    internal fun isHonorOrHuawei(name: String?): Boolean =
+        name?.trim()?.lowercase() in setOf("honor", "huawei")
+
+    /**
      * Asks Android which accessibility services are actually running. The saved
      * settings string can still list Daylock after Android has switched it off
      * (this happened on the test emulator after an app update).

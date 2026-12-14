@@ -43,9 +43,15 @@ data class SetupState(
     val accessibility: Boolean,
     val battery: Boolean,
     val notifications: Boolean,
+    /** Honor and Huawei only. Other phones never see the App launch step. */
+    val showBatteryStep: Boolean = true,
 ) {
-    val complete: Boolean get() = usage && overlay && accessibility && battery
-    val doneCount: Int get() = listOf(usage, overlay, accessibility, battery).count { it }
+    private val required: List<Boolean>
+        get() = listOfNotNull(usage, overlay, accessibility, battery.takeIf { showBatteryStep })
+
+    val complete: Boolean get() = required.all { it }
+    val doneCount: Int get() = required.count { it }
+    val stepCount: Int get() = required.size
 
     companion object {
         fun read(context: Context, rules: Rules) = SetupState(
@@ -54,6 +60,7 @@ data class SetupState(
             accessibility = Perms.accessibility(context),
             battery = rules.batteryStepDone,
             notifications = Perms.notifications(context),
+            showBatteryStep = Perms.needsAppLaunchStep(),
         )
     }
 }
@@ -67,7 +74,7 @@ fun SetupScreen(state: SetupState, onBatteryDone: () -> Unit, requestNotificatio
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                repeat(4) { i ->
+                repeat(state.stepCount) { i ->
                     Box(
                         Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp))
                             .background(if (i < state.doneCount) DL.Cream else DL.Border)
@@ -104,16 +111,18 @@ fun SetupScreen(state: SetupState, onBatteryDone: () -> Unit, requestNotificatio
                 )
                 SecondaryButton("Open App info") { Perms.openAppInfo(context) }
             }
-            Step(
-                4, "Keep Ebb running (Honor)",
-                "Battery > App launch > Ebb > Manage manually. Turn on all three switches, or MagicOS may close Ebb in the background.",
-                state.battery,
-            ) {
-                ActionButton("Open App launch") { Perms.openHonorAppLaunch(context) }
-                SecondaryButton("I've done this", onBatteryDone)
+            if (state.showBatteryStep) {
+                Step(
+                    4, "Keep Ebb running (Honor)",
+                    "Battery > App launch > Ebb > Manage manually. Turn on all three switches, or MagicOS may close Ebb in the background.",
+                    state.battery,
+                ) {
+                    ActionButton("Open App launch") { Perms.openHonorAppLaunch(context) }
+                    SecondaryButton("I've done this", onBatteryDone)
+                }
             }
             if (!state.notifications) {
-                Step(5, "Warnings (optional)", "A notice at 10 and 2 minutes left.", false) {
+                Step(state.stepCount + 1, "Warnings (optional)", "A notice at 10 and 2 minutes left.", false) {
                     SecondaryButton("Allow notifications", requestNotifications)
                 }
             }
